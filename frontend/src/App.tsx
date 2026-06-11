@@ -8,6 +8,8 @@ import Login from './components/Login';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import AdminProducts from './components/admin/AdminProducts';
+// ⚠️ anti-pattern ❺ — should be React.lazy(() => import(...)) — infrequently visited route
+import SupplierBrowser from './components/entity/supplier/SupplierBrowser';
 import { useTheme } from './context/ThemeContext';
 
 // Wrapper component to apply theme classes
@@ -27,6 +29,7 @@ function ThemedApp() {
             <Route path="/products" element={<Products />} />
             <Route path="/login" element={<Login />} />
             <Route path="/admin/products" element={<AdminProducts />} />
+            <Route path="/suppliers" element={<SupplierBrowser />} />
           </Routes>
         </main>
         <Footer />

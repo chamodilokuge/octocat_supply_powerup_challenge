@@ -1,0 +1,30 @@
+name: Frontend Performance Guard
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "frontend/**/*.tsx"
+      - "frontend/**/*.ts"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  perf-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install gh-aw extension
+        run: gh extension install github/gh-aw
+        env:
+          GH_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+
+      - name: Run Frontend Performance Guard
+        run: gh aw run .github/agents/frontend-perf-guard.md
+        env:
+          GH_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
